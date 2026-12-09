@@ -1,12 +1,22 @@
-# DemandLab
+# DemandLab: is a sales spike real demand?
 
-**When a sale ends, what happens to demand?**
+## Why I started
 
-When I studied semiconductor stocks, I would start with an industry trend, trace which companies could earn a profit from it, and ask how much growth the stock price already reflected. One assumption ran through all three steps. I was treating a jump in sales as evidence of lasting demand.
+I like thinking about industries, which companies end up with the profit, and what the stock price already expects. One question kept bugging me. When sales jump during a big promotion, does that mean people really want the product, or did they just buy early, or buy because it was cheap and then never use it?
 
-In my earlier work on quantum-dot films, a promising result had to survive a second measurement. I wanted a similar check for sales. Black Friday tablets offered a simple test. If two groups buy and return exactly the same number, can we tell how many tablets people will still be using two months later?
+## What I built
 
-I designed the research question and used AI assistance to build this Python prototype. It separates changes in the timing of purchases from evidence of later use.
+I built a small Python tool with AI help to explore this question on made-up data. In one example, two groups each bought 150 tablets on Black Friday and each returned 5. During days 61–90 after purchase, only 30 tablets in the first group were active, versus 120 in the second. Same sales, very different usage.
+
+The tool compares sales in the promotion group with a control group and uses only data available at each point in the simulation. It passes 34 tests on synthetic data.
+
+## What it can't do yet
+
+Everything so far runs on synthetic data. There is no real usage data, no trained model, and no proof it would have helped any investment decision.
+
+## Next
+
+I plan to try it on past product launches where we already know what happened and count how often it raises a false alarm. This is a long-term project, and I plan to keep improving it one tested step at a time.
 
 ## A synthetic experiment
 
@@ -46,8 +56,8 @@ The first command prints 16 CSV rows, one per scenario and reporting date. Compa
 
 [Sales tests](test_metrics.py) cover revisions, incomplete weeks and invalid data. [Additional tests](test_extension.py) check publication delays, changes of event, empty cohorts and other edge cases.
 
-## Limits and the next test
+## How I would check for false alarms
 
-This prototype assumes the comparison group is suitable. A competing discount, a stockout or a product launch could change the comparison. Device activity alone cannot establish why someone bought a tablet or how much profit the seller earned.
+Before replaying a launch, I would define what counts as a signal of lasting demand and how long sales need to stay above the comparison group to confirm it. I would then replay the launch using only the information available on each date. Of the launches flagged for lasting demand, how many lost the sales gain during the follow-up period?
 
-I would next use authorized sales, return and usage data for the same purchase cohorts. With the same information cutoff for both forecasts, I would compare a sales-only model with one that adds usage. The test would be whether usage improves next-quarter gross margin forecasts on later promotions held out of development. These examples provide no evidence about real-world forecasting accuracy or investment returns.
+The comparison group matters. A competing discount, a stockout, or a product launch could change the comparison. Device activity alone cannot establish why someone bought a tablet or how much profit the seller earned.
